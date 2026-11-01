@@ -8,7 +8,9 @@ const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PACKAGES_CSV = path.join(DATA_DIR, 'packages.csv');
 const LOCATIONS_CSV = path.join(DATA_DIR, 'locations.csv');
-const C_EXECUTABLE = path.join(ROOT_DIR, 'warehouse_api.exe');
+const C_EXECUTABLE = (process.platform !== 'win32' && fs.existsSync(path.join(ROOT_DIR, 'warehouse_api')))
+    ? path.join(ROOT_DIR, 'warehouse_api')
+    : path.join(ROOT_DIR, 'warehouse_api.exe');
 
 // Helper to parse JSON output from C API Bridge
 function extractCJson(output) {
