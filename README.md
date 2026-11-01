@@ -2,7 +2,7 @@
 
 A terminal-based warehouse optimization system built in C that helps select valuable packages within a given weight capacity and find optimal delivery routes between locations.
 
-WarehouseOptimizer demonstrates the practical application of optimization algorithms, data structures, file handling, and modular programming through a single application.
+WarehouseOptimizer demonstrates the practical application of optimization algorithms, data structures, file handling, and modular programming through both a **terminal interface** and an **interactive web dashboard** powered by the C core engine.
 
 ## Overview
 
@@ -11,10 +11,14 @@ Warehouses often need to select packages while respecting storage or transportat
 WarehouseOptimizer addresses these problems using classical optimization algorithms:
 
 - **0/1 Knapsack using Dynamic Programming** to maximize the total value of selected packages within a weight limit.
-- **Branch and Bound** to solve the package selection problem using a different optimization approach.
+- **Branch and Bound** to solve the package selection problem using a branch-pruning optimization approach.
 - **Travelling Salesman Problem (TSP)** to find a minimum-distance delivery route that visits the given locations and returns to the starting location.
 
-The application provides a menu-driven terminal interface and uses CSV files to store package and location data between executions.
+The system offers dual interfaces:
+1. **Interactive Fullstack Web Dashboard** (White, Red, and Mint-Green UI with HTML5 Canvas visualizations, route simulation, and REST endpoints).
+2. **Terminal-Based Interface** (Menu-driven C application for command-line workflows).
+
+Both interfaces share a common persistent data layer backed by CSV files (`data/packages.csv` and `data/locations.csv`).
 
 ## Features
 
@@ -192,7 +196,7 @@ Run the following command from the project root:
 gcc src/main.c src/models/package.c src/models/warehouse.c src/models/location.c src/algorithms/knapsack.c src/algorithms/branch_bound.c src/algorithms/algorithm_comparison.c src/algorithms/tsp.c src/utils/input.c src/utils/file_handler.c -o warehouse_optimizer.exe -lm
 ```
 
-### 4. Run the application
+### 4. Run the Terminal Application
 
 ```powershell
 .\warehouse_optimizer.exe
@@ -200,7 +204,25 @@ gcc src/main.c src/models/package.c src/models/warehouse.c src/models/location.c
 
 Enter the warehouse capacity when prompted. The application then loads the available package and location data and displays the main menu.
 
-**Important:** Run the application from the project root so the relative paths to the CSV files resolve correctly.
+### 5. Run the Web Dashboard (C Algorithmic Engine + Web UI)
+
+Compile the C API Bridge executable:
+```bash
+gcc -Iinclude src/api_bridge.c src/models/package.c src/models/warehouse.c src/models/location.c src/algorithms/knapsack.c src/algorithms/branch_bound.c src/algorithms/algorithm_comparison.c src/algorithms/tsp.c src/utils/file_handler.c -o warehouse_api.exe -lm
+```
+
+Start the Node.js server (zero external dependencies required):
+```bash
+npm start
+# or: node server.js
+```
+
+Open your browser to:
+```text
+http://localhost:3000
+```
+
+**Important:** Run all commands from the project root directory so relative paths to `data/packages.csv` and `data/locations.csv` resolve properly.
 
 ## Application Menu
 

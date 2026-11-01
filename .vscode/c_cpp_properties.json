@@ -3,13 +3,11 @@
     {
       "name": "windows-gcc-x86",
       "includePath": [
-        "${workspaceFolder}/**",
-        "${workspaceFolder}/include",
-        "C:/MinGW/include"
+        "${workspaceFolder}/**"
       ],
       "compilerPath": "C:/MinGW/bin/gcc.exe",
-      "cStandard": "c11",
-      "cppStandard": "c++14",
+      "cStandard": "${default}",
+      "cppStandard": "${default}",
       "intelliSenseMode": "windows-gcc-x86",
       "compilerArgs": []
     }

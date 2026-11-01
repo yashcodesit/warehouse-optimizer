@@ -1,0 +1,22 @@
+{
+  "name": "warehouse-optimizer",
+  "version": "1.0.0",
+  "description": "Warehouse Optimizer System with C Algorithmic Core and Modern Fullstack UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "compile": "gcc -Wall -Wextra -Iinclude src/models/package.c src/models/warehouse.c src/models/location.c src/algorithms/knapsack.c src/algorithms/branch_bound.c src/algorithms/tsp.c src/utils/file_handler.c src/api_bridge.c -o warehouse_api.exe -lm && gcc -Wall -Wextra -Iinclude src/models/*.c src/algorithms/*.c src/utils/*.c src/main.c -o warehouse_optimizer.exe -lm",
+    "test": "gcc -Wall -Wextra -Iinclude tests/test_knapsack.c src/models/package.c src/models/warehouse.c src/algorithms/knapsack.c -o test_knapsack.exe -lm && ./test_knapsack.exe"
+  },
+  "keywords": [
+    "c",
+    "algorithms",
+    "knapsack",
+    "branch-and-bound",
+    "tsp",
+    "optimization",
+    "warehouse"
+  ],
+  "author": "Warehouse Optimizer Team",
+  "license": "MIT"
+}
